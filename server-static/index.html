@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mTLS Authentication Successful</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            color: #4a5568;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .details {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .details h3 {
+            color: #2d3748;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .details p {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        
+        .details strong {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .status-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ebf8ff;
+            color: #2b6cb0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 15px;
+            border: 1px solid #bee3f8;
+        }
+        
+        .status-check .dot {
+            width: 8px;
+            height: 8px;
+            background: #48bb78;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .footer {
+            margin-top: 25px;
+            color: #a0aec0;
+            font-size: 13px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        
+        .footer span {
+            color: #718096;
+        }
+        
+        .client-info {
+            background: #edf2f7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #4a5568;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Success Icon -->
+        <div class="success-icon">🔐</div>
+        
+        <!-- Status Badge -->
+        <div class="badge">✓ Verified</div>
+        
+        <!-- Main Title -->
+        <h1>mTLS Authentication Successful</h1>
+        
+        <!-- Subtitle -->
+        <p class="subtitle">
+            Your client certificate has been successfully verified by the server.
+            Secure mutual TLS connection established.
+        </p>
+        
+        <!-- Status Check Indicator -->
+        <div class="status-check">
+            <span class="dot"></span>
+            <span>Secure mTLS Session Active</span>
+        </div>
+        
+        <!-- Connection Details -->
+        <div class="details">
+            <h3>Connection Details</h3>
+            <p><strong>Protocol:</strong> TLS v1.2 / v1.3</p>
+            <p><strong>Authentication:</strong> Mutual TLS (mTLS)</p>
+            <p><strong>Client Certificate:</strong> Verified ✓</p>
+            <p><strong>Session:</strong> Encrypted &amp; Authenticated</p>
+            
+            <!-- Client Certificate Information (populated by NGINX) -->
+            <div class="client-info">
+                <strong>Client DN:</strong> <span id="client-dn">$ssl_client_s_dn</span><br>
+                <strong>Issuer:</strong> <span id="client-issuer">$ssl_client_i_dn</span>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <p style="color: #718096; font-size: 14px; margin-top: 15px;">
+            If you're seeing this page, NGINX has successfully validated your client certificate.
+        </p>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <span>Encrypted Connection • mTLS Secured</span><br>
+            <span style="font-size: 11px; color: #cbd5e0;">
+                Mutual TLS Authentication | Secure Client-Server Communication
+            </span>
+        </div>
+    </div>
+    
+    <!-- JavaScript to display client certificate details from headers (if available) -->
+    <script>
+        // This script will attempt to display certificate information
+        // passed via HTTP headers from NGINX (for debugging purposes)
+        // Note: Headers may only be available when accessing via browser
+        // with the correct client certificate installed.
+        
+        (function() {
+            // Try to get client certificate details from headers
+            // These are added by NGINX via the add_header directives
+            // Note: JavaScript cannot directly access all HTTP headers
+            // from a page load, but we can use fetch to retrieve them.
+            
+            // For demonstration purposes, we'll show a placeholder
+            // In production with a proper backend, you'd have an API endpoint
+            // that returns this information securely.
+            
+            console.log('mTLS Authentication Page Loaded');
+            console.log('Client certificate verified by NGINX');
+            
+            // Attempt to fetch client information from a debug endpoint
+            fetch('/mtls-debug')
+                .then(response => response.text())
+                .then(data => {
+                    console.log('mTLS Debug Info:', data);
+                })
+                .catch(err => {
+                    console.log('Debug endpoint not available:', err.message);
+                });
+                
+            // For the NGINX header variables to work, they need to be 
+            // processed server-side. In a static HTML file, they won't be 
+            // replaced. This is just for UI demonstration.
+            const clientDN = document.getElementById('client-dn');
+            const clientIssuer = document.getElementById('client-issuer');
+            
+            // If the headers were passed from NGINX, they would be visible
+            // in the page source. This is just informative.
+            console.log('Client DN placeholder:', clientDN.textContent);
+            console.log('Client Issuer placeholder:', clientIssuer.textContent);
+        })();
+    </script>
+</body>
+</html>
